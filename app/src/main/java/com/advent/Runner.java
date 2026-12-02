@@ -1,5 +1,7 @@
 package com.advent;
 
+import com.advent.puzzles.Puzzle;
+import com.advent.puzzles.PuzzleFactory;
 import java.io.IOException;
 import java.net.CookieManager;
 import java.net.CookiePolicy;
@@ -11,17 +13,23 @@ import java.net.http.HttpResponse.BodyHandlers;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.ServiceLoader;
 
 public class Runner {
   private static final String INPUTS_CACHE = ".inputs/";
 
   public static void main(String[] args) throws IOException, InterruptedException {
-    System.out.println("Day one:");
-    int dayOneResult = DayOne.partOne(getPuzzle(2026, 1));
-    System.out.printf("part one result %s\n", dayOneResult);
+    ServiceLoader<PuzzleFactory> puzzleLoader = ServiceLoader.load(PuzzleFactory.class);
+    for (PuzzleFactory pf : puzzleLoader) {
+      Puzzle puzzle = pf.create(getPuzzle(pf.getYear(), pf.getDay()));
+      System.out.printf("\nDay %s:\n", pf.getDay());
 
-    int dayTwoResult = DayOne.partTwo(getPuzzle(2026, 1));
-    System.out.printf("part two result %s\n", dayTwoResult);
+      int result = puzzle.partOne();
+      System.out.printf("part one result %s\n", result);
+
+      result = puzzle.partTwo();
+      System.out.printf("part two result %s\n", result);
+    }
   }
 
   public static String getPuzzle(int year, int day) throws IOException, InterruptedException {

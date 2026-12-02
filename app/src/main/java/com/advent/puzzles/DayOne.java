@@ -1,4 +1,4 @@
-package com.advent;
+package com.advent.puzzles;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -8,8 +8,28 @@ import java.util.PriorityQueue;
 import java.util.Queue;
 import java.util.stream.Collectors;
 
-public class DayOne {
-  public static int partOne(String puzzle) {
+public class DayOne extends AbstractPuzzle {
+  public DayOne() {}
+
+  protected DayOne(String puzzle) {
+    super(puzzle);
+  }
+
+  @Override
+  public Puzzle create(String puzzle) {
+    return new DayOne(puzzle);
+  }
+
+  public int getDay() {
+    return 1;
+  }
+
+  public int getYear() {
+    return 2026;
+  }
+
+  @Override
+  public int partOne() {
     List<Integer> nums =
         Arrays.asList(puzzle.split("\n")).stream()
             .map(s -> Integer.parseInt(s))
@@ -36,7 +56,8 @@ public class DayOne {
     return result;
   }
 
-  public static int partTwo(String puzzle) {
+  @Override
+  public int partTwo() {
     List<Integer> nums =
         Arrays.asList(puzzle.split("\n")).stream()
             .map(s -> Integer.parseInt(s))

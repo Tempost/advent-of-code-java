@@ -1,4 +1,4 @@
-package com.advent;
+package com.advent.puzzles;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -8,8 +8,8 @@ import org.junit.jupiter.api.Test;
 public class DayOneTests {
   @Test
   public void testPartOne() throws IOException, InterruptedException {
-    int result =
-        DayOne.partOne(
+    DayOne dayOne =
+        new DayOne(
 """
 57
 57
@@ -33,14 +33,15 @@ public class DayOneTests {
 43
 76
 """);
+    int result = dayOne.partOne();
 
     assertEquals(186276, result);
   }
 
   @Test
   public void testPartTwo() throws IOException, InterruptedException {
-    int result =
-        DayOne.partTwo(
+    DayOne dayOne =
+        new DayOne(
 """
 57
 57
@@ -64,6 +65,7 @@ public class DayOneTests {
 43
 76
 """);
+    int result = dayOne.partTwo();
 
     assertEquals(193050, result);
   }
