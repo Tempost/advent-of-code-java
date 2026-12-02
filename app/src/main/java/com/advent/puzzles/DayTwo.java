@@ -1,6 +1,8 @@
 package com.advent.puzzles;
 
 public class DayTwo extends AbstractPuzzle {
+  private static final String WAYPOINTS = "roygbv";
+
   public DayTwo() {}
 
   protected DayTwo(String puzzle) {
@@ -14,7 +16,18 @@ public class DayTwo extends AbstractPuzzle {
 
   @Override
   public int partOne() {
-    return 0;
+    int pos = 0;
+    int distance = 0;
+    int length = WAYPOINTS.length();
+
+    for (int c : puzzle.trim().chars().toArray()) {
+      do {
+        pos = (1 + pos) % length;
+        distance += 1;
+      } while (WAYPOINTS.charAt(pos) != c);
+    }
+
+    return distance;
   }
 
   @Override
