@@ -1,6 +1,6 @@
 package com.advent.puzzles;
 
-public class DayTwo extends AbstractPuzzle {
+public class DayTwo extends AbstractPuzzle2026 {
   private static final String WAYPOINTS = "roygbv";
 
   public DayTwo() {}
@@ -38,9 +38,5 @@ public class DayTwo extends AbstractPuzzle {
   @Override
   public int getDay() {
     return 2;
-  }
-
-  public int getYear() {
-    return 2026;
   }
 }

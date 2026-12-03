@@ -1,11 +1,11 @@
 package com.advent.puzzles;
 
-public abstract class AbstractPuzzle implements Puzzle, PuzzleFactory {
+public abstract class AbstractPuzzle2026 implements Puzzle, PuzzleFactory {
   protected String puzzle;
 
-  public AbstractPuzzle() {}
+  public AbstractPuzzle2026() {}
 
-  protected AbstractPuzzle(String puzzle) {
+  protected AbstractPuzzle2026(String puzzle) {
     this.puzzle = puzzle;
   }
 
@@ -16,7 +16,7 @@ public abstract class AbstractPuzzle implements Puzzle, PuzzleFactory {
 
   @Override
   public int getYear() {
-    throw new UnsupportedOperationException("Unimplemented method 'getYear'");
+    return 2026;
   }
 
   @Override

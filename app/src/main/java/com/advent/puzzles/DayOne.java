@@ -8,7 +8,7 @@ import java.util.PriorityQueue;
 import java.util.Queue;
 import java.util.stream.Collectors;
 
-public class DayOne extends AbstractPuzzle {
+public class DayOne extends AbstractPuzzle2026 {
   public DayOne() {}
 
   protected DayOne(String puzzle) {
@@ -20,12 +20,9 @@ public class DayOne extends AbstractPuzzle {
     return new DayOne(puzzle);
   }
 
+  @Override
   public int getDay() {
     return 1;
-  }
-
-  public int getYear() {
-    return 2026;
   }
 
   @Override
